@@ -5,10 +5,8 @@ RUN npm ci
 
 FROM node:22-alpine AS builder
 WORKDIR /app
-ENV DATABASE_URL="postgresql://merchpulse:merchpulse@localhost:5432/merchpulse?schema=public"
 COPY --from=dependencies /app/node_modules ./node_modules
 COPY . .
-RUN npx prisma generate
 RUN npm run build
 
 FROM node:22-alpine AS runner

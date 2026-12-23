@@ -6,7 +6,7 @@ MerchPulse is a full-stack e-commerce financial intelligence **demo**. It includ
 
 ## Requirements
 
-- Node.js 22+
+- Node.js 22.12+
 - npm
 - Docker Desktop (optional, for PostgreSQL)
 - An Anthropic API key (optional; without one, the assistant uses offline demo answers)
@@ -70,9 +70,10 @@ The Compose file starts PostgreSQL only. For a local full stack, start the datab
 
 1. Import the project folder into a Git provider and create a Vercel project.
 2. Set the project root to this folder and use the default Next.js build settings.
-3. Configure `ANTHROPIC_API_KEY` and optionally `ANTHROPIC_MODEL` in Vercel Project Settings → Environment Variables. Do not expose the API key as a public variable.
-4. Configure `DATABASE_URL` only when deploying a PostgreSQL service. Run `npm run db:deploy` to apply the included schema migration; the current demo UI does not query the database.
-5. Deploy. Verify `/` and `/api/assistant` in the deployment. Keep the offline mode available if no API key is configured.
+3. No environment variables or PostgreSQL service are required to build or run the public demo. The install step generates Prisma Client without connecting to a database, and the dashboard uses synthetic data.
+4. Optionally configure `ANTHROPIC_API_KEY` and `ANTHROPIC_MODEL` in Vercel Project Settings → Environment Variables to enable Claude; without the API key, the assistant uses offline demo answers. Do not expose the API key as a public variable.
+5. Configure `DATABASE_URL` only if you intend to run Prisma database commands against a PostgreSQL service. Run `npm run db:deploy` to apply the included schema migration; the current demo UI does not query the database.
+6. Deploy. Verify `/` and `/api/assistant` in the deployment. Keep the offline mode available if no API key is configured.
 
 ## Security and production limitations
 

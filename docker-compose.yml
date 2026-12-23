@@ -1,0 +1,20 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: merchpulse
+      POSTGRES_PASSWORD: merchpulse
+      POSTGRES_DB: merchpulse
+    ports:
+      - "5432:5432"
+    volumes:
+      - merchpulse-postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U merchpulse -d merchpulse"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  merchpulse-postgres:
